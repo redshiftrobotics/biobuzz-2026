@@ -79,7 +79,7 @@ public class BioBuzzAutomodeIMUPID extends LinearOpMode {
 
 
 
-            setSetpoints(new Pose2D(DistanceUnit.CM, 10,10, AngleUnit.DEGREES, 0));
+            setSetpoints(new Pose2D(DistanceUnit.CM, 10,10, AngleUnit.DEGREES, 45));
 
             Pose2D pos = posSensor.getPosition();
             double axial   = drive_yPID.performPID(pos.getY(DistanceUnit.CM));
