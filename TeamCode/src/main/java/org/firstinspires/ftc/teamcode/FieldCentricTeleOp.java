@@ -67,7 +67,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Basic: Omni Linear OpMode", group="Linear OpMode")
+@TeleOp(name="FieldCentricTeleOp", group="Linear OpMode")
 public class FieldCentricTeleOp extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.
@@ -95,16 +95,17 @@ public class FieldCentricTeleOp extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, "FL");
-        backLeftDrive = hardwareMap.get(DcMotor.class, "BL");
-        frontRightDrive = hardwareMap.get(DcMotor.class, "FR");
-        backRightDrive = hardwareMap.get(DcMotor.class, "BR");
-        flywheel = hardwareMap.get(DcMotor.class, "F");
-        intake = hardwareMap.get(DcMotor.class, "I");
+        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FL_NAME);
+        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BL_NAME);
+        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FR_NAME);
+        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
+        flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
+        intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, "S");
         flowerIntake = hardwareMap.get(Servo.class, "FS");
         posSensor = hardwareMap.get(GoBildaPinpointDriver.class, "POS");
 
+        startingPos = Constants.startingPos1;
         //pinpoint init stuff
         posSensor.setPosition(startingPos);
         posSensor.setOffsets(Constants.X_OFFSET, Constants.Y_OFFSET, DistanceUnit.CM);
@@ -182,7 +183,8 @@ public class FieldCentricTeleOp extends LinearOpMode {
             } else {
                 flywheelPower = 0.0;
             }
-            if (gamepad1.rightTriggerWasPressed()){fire();}
+
+            if (gamepad1.right_trigger_pressed){stopper.setPower(1);}else{stopper.setPower(0);}
 
             // This is test code:
             //
@@ -216,6 +218,7 @@ public class FieldCentricTeleOp extends LinearOpMode {
             telemetry.addData("Flywheel Enabled", flywheelEnabled);
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
+            telemetry.addData("Heading", posSensor.getHeading(AngleUnit.DEGREES));
             telemetry.update();
         }
     }

@@ -2,8 +2,12 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+
 public class Constants {
-    public static final double FLYWHEEL_POWER = -0.75;
+    public static final double FLYWHEEL_POWER = -0.5;
     public static final double INTAKE_POWER = 1.0;
     public static final int STOPPER_DELAY = 750;
 
@@ -13,10 +17,17 @@ public class Constants {
     public static final double WHEEL_CIRCUMFERENCE = WHEEL_DIA*Math.PI;
     public static final double CM_PER_TICK = WHEEL_CIRCUMFERENCE * TICKS_PER_REV / 10;
     public static final double PID_MAX_SPEED = 0.25;
-    public static final double FLOWER_UP = 0.0;
+    public static final double FLOWER_UP = -30.0;
     public static final double FLOWER_DOWN = 0.0;
-    public static final double X_OFFSET = 0.0;
-    public static final double Y_OFFSET = 0.0;
+    public static final double X_OFFSET = 17.0;
+    public static final double Y_OFFSET = 17.0;
     public static final GoBildaPinpointDriver.EncoderDirection XE_DIR = GoBildaPinpointDriver.EncoderDirection.FORWARD;
     public static final GoBildaPinpointDriver.EncoderDirection YE_DIR = GoBildaPinpointDriver.EncoderDirection.FORWARD;
+    public static final Pose2D startingPos1 = new Pose2D(DistanceUnit.CM, 0, 0, AngleUnit.DEGREES, 0);
+    public static final String FR_NAME = "D0";
+    public static final String FL_NAME = "D1";
+    public static final String BR_NAME = "D2";
+    public static final String BL_NAME = "D3";
+    public static final String I_NAME = "I0";
+    public static final String F_NAME = "F1";
 }

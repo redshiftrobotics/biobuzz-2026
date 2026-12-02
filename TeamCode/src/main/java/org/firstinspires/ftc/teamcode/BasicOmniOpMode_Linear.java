@@ -63,7 +63,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Basic: Omni Linear OpMode", group="Linear OpMode")
+@TeleOp(name="BasicTeleOp", group="Linear OpMode")
 public class BasicOmniOpMode_Linear extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.
@@ -86,12 +86,12 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, "FL");
-        backLeftDrive = hardwareMap.get(DcMotor.class, "BL");
-        frontRightDrive = hardwareMap.get(DcMotor.class, "FR");
-        backRightDrive = hardwareMap.get(DcMotor.class, "BR");
-        flywheel = hardwareMap.get(DcMotor.class, "F");
-        intake = hardwareMap.get(DcMotor.class, "I");
+        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FL_NAME);
+        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BL_NAME);
+        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FR_NAME);
+        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
+        flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
+        intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, "S");
         flowerIntake = hardwareMap.get(Servo.class, "FS");
 
@@ -126,27 +126,46 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             double axial   = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
             double lateral =  gamepad1.left_stick_x;
             double yaw     =  gamepad1.right_stick_x * 0.6;
-
+            telemetry.addData("axial",axial);
+            telemetry.addData("lateral",lateral);
+            telemetry.addData("yaw",yaw);
             // Combine the joystick requests for each axis-motion to determine each wheel's power.
             // Set up a variable for each drive wheel to save the power level for telemetry.
             double frontLeftPower  = axial + lateral + yaw;
             double frontRightPower = axial - lateral - yaw;
             double backLeftPower   = axial - lateral + yaw;
             double backRightPower  = axial + lateral - yaw;
+            telemetry.addData("FL", frontLeftPower);
+            telemetry.addData("FR", frontRightPower);
+            telemetry.addData("BR", backRightPower);
+            telemetry.addData("BL", backLeftPower);
 
-//            // Normalize the values so no wheel power exceeds 100%
-//            // This ensures that the robot maintains the desired motion.
-//            max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
-//            max = Math.max(max, Math.abs(backLeftPower));
-//            max = Math.max(max, Math.abs(backRightPower));
-//
-//            if (max > 1.0) {
-//                frontLeftPower  /= max;
-//                frontRightPower /= max;
-//                backLeftPower   /= max;
-//                backRightPower  /= max;
-//            }
+            // Normalize the values so no wheel power exceeds 100%
+            // This ensures that the robot maintains the desired motion.
+            max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
+            max = Math.max(max, Math.abs(backLeftPower));
+            max = Math.max(max, Math.abs(backRightPower));
 
+            if (max > 1.0) {
+                frontLeftPower  /= max;
+                frontRightPower /= max;
+                backLeftPower   /= max;
+                backRightPower  /= max;
+            }
+//            frontLeftPower  = gamepad1.x ? 1.0 : 0.0;  // X gamepad
+//            backLeftPower   = gamepad1.a ? 1.0 : 0.0;  // A gamepad
+//            frontRightPower = gamepad1.y ? 1.0 : 0.0;  // Y gamepad
+//            backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
+
+//            // Send calculated power to motors
+            frontLeftDrive.setPower(frontLeftPower);
+            frontRightDrive.setPower(frontRightPower);
+            backLeftDrive.setPower(backLeftPower);
+            backRightDrive.setPower(backRightPower);
+//            frontLeftDrive.setPower(0.5);
+//            frontRightDrive.setPower(-0.5);
+//            backLeftDrive.setPower(0.5);
+//            backRightDrive.setPower(-0.5);
             if (gamepad1.xWasPressed()){switchFlower();}
 
             double flywheelPower = 0;
@@ -164,31 +183,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             } else {
                 flywheelPower = 0.0;
             }
-            if (gamepad1.rightTriggerWasPressed()){fire();}
+            if (gamepad1.right_trigger_pressed){stopper.setPower(1);}else{stopper.setPower(0);}
 
-            // This is test code:
-            //
-            // Uncomment the following code to test your motor directions.
-            // Each button should make the corresponding motor run FORWARD.
-            //   1) First get all the motors to take to correct positions on the robot
-            //      by adjusting your Robot Configuration if necessary.
-            //   2) Then make sure they run in the correct direction by modifying the
-            //      the setDirection() calls above.
-            // Once the correct motors move in the correct direction re-comment this code.
-
-
-            //frontLeftPower  = gamepad1.x ? 1.0 : 0.0;  // X gamepad
-            //backLeftPower   = gamepad1.a ? 1.0 : 0.0;  // A gamepad
-            //frontRightPower = gamepad1.y ? 1.0 : 0.0;  // Y gamepad
-            //backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
-
-            
-
-            // Send calculated power to motors
-            frontLeftDrive.setPower(frontLeftPower);
-            frontRightDrive.setPower(frontRightPower);
-            backLeftDrive.setPower(backLeftPower);
-            backRightDrive.setPower(backRightPower);
             intake.setPower(intakePower);
             flywheel.setPower(flywheelPower);
 
@@ -196,23 +192,21 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Intake Enabled", intakeEnabled);
             telemetry.addData("Flywheel Enabled", flywheelEnabled);
+            telemetry.addData("Flower Enabled", flowerEnabled);
+            telemetry.addData("Flower Position", flowerIntake.getPosition());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.update();
         }
     }
-    public void fire() {
-        firing = true;
-        stopper.setPower(-1);
-        sleep(Constants.STOPPER_DELAY);
-        stopper.setPower(0);
-        firing = false;
-    }
+
     public void switchFlower() {
         if (flowerEnabled) {
             flowerIntake.setPosition(Constants.FLOWER_UP);
+            flowerEnabled = false;
         } else {
             flowerIntake.setPosition(Constants.FLOWER_DOWN);
+            flowerEnabled = true;
         }
     }
 }

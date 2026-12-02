@@ -26,12 +26,12 @@ public class BioBuzzAutomode1 extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, "FL");
-        backLeftDrive = hardwareMap.get(DcMotor.class, "BL");
-        frontRightDrive = hardwareMap.get(DcMotor.class, "FR");
-        backRightDrive = hardwareMap.get(DcMotor.class, "BR");
-        flywheel = hardwareMap.get(DcMotor.class, "F");
-        intake = hardwareMap.get(DcMotor.class, "I");
+        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FL_NAME);
+        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BL_NAME);
+        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FR_NAME);
+        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
+        flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
+        intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
