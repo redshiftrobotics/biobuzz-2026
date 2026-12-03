@@ -7,7 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
 public class Constants {
-    public static final double FLYWHEEL_POWER = -0.5;
+    public static final double FLYWHEEL_POWER = -0.7;
     public static final double INTAKE_POWER = 1.0;
     public static final int STOPPER_DELAY = 750;
 
@@ -30,4 +30,6 @@ public class Constants {
     public static final String BL_NAME = "D3";
     public static final String I_NAME = "I0";
     public static final String F_NAME = "F1";
+    public static final String BS_NAME = "BS5";
+    public static final String FS_NAME = "FS0";
 }
