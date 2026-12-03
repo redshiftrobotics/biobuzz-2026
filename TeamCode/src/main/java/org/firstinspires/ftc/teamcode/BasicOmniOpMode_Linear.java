@@ -95,10 +95,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             frontRightDrive.setPower(frontRightPower);
             backLeftDrive.setPower(backLeftPower);
             backRightDrive.setPower(backRightPower);
-//            frontLeftDrive.setPower(0.5);
-//            frontRightDrive.setPower(-0.5);
-//            backLeftDrive.setPower(0.5);
-//            backRightDrive.setPower(-0.5);
+
             if (gamepad1.xWasPressed()){switchFlower();}
 
             double flywheelPower = 0;
