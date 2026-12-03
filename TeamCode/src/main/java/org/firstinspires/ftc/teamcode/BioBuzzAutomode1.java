@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -16,6 +17,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
     private DcMotor backRightDrive = null;
     private DcMotor flywheel = null;
     private DcMotor intake = null;
+    private CRServo stopper = null;
     private boolean flywheelEnabled = false;
     private boolean intakeEnabled = false;
     private boolean firing = false;
@@ -31,6 +33,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
+        stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
@@ -74,9 +77,13 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(2500, 0.25, 0, 0);
+        XDriveForward(5500, 0.25, 0, 0);
 
-        XDriveForward(0, 0, 0, 90);
+        XDriveForward(1000, 0, 0.25, 0);
+
+
+        fire(100);
+
 
     }
     public void XDriveForward(int time, double speed_x, double speed_y, double angularvelocity) {
@@ -116,6 +123,12 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         backLeftDrive.setPower(0.0);
         backRightDrive.setPower(0.0);
 
+    }
+    public void fire(int time) {
+        firing = true;
+        stopper.setPower(1);
+        sleep(time);
+        stopper.setPower(0);
     }
 
    }
