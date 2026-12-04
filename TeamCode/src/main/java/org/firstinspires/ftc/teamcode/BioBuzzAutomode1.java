@@ -77,12 +77,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(11000, -0.25, 0, 0);
-
-        XDriveForward(3000, 0, -0.25, 0);
-
-
-        fire(10000);
+        XDriveForward(2500, -0.25, 0, 0);
 
 
     }
