@@ -18,7 +18,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
     private DcMotor flywheel = null;
     private DcMotor intake = null;
     private CRServo stopper = null;
-    private boolean flywheelEnabled = false;
+    private boolean flywheelEnabled = true;
     private boolean intakeEnabled = false;
     private boolean firing = false;
 
@@ -77,12 +77,12 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(5500, 0.25, 0, 0);
+        XDriveForward(11000, -0.25, 0, 0);
 
-        XDriveForward(1000, 0, 0.25, 0);
+        XDriveForward(3000, 0, -0.25, 0);
 
 
-        fire(100);
+        fire(10000);
 
 
     }

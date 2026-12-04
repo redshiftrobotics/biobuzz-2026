@@ -79,6 +79,7 @@ public class TuningSpeeds extends LinearOpMode {
     private boolean intakeEnabled = false;
     private boolean firing = false;
     private boolean flowerEnabled = false;
+    private double flowerpos = 0.0;
 
     @Override
     public void runOpMode() {
@@ -177,8 +178,8 @@ public class TuningSpeeds extends LinearOpMode {
             double flywheelPower = 0;
             double intakePower = 0;
 
-            if(gamepad1.yWasPressed()){tuning += 1;}
-            if(gamepad1.aWasPressed()){tuning -= 1;}
+            if(gamepad1.dpadRightWasPressed()){tuning += 1;}
+            if(gamepad1.dpadLeftWasPressed()){tuning -= 1;}
 
 
             if (gamepad1.leftTriggerWasPressed()) {
@@ -188,19 +189,26 @@ public class TuningSpeeds extends LinearOpMode {
                 flywheelEnabled = !flywheelEnabled;
             }
             if (tuning == 0){
-                if (gamepad1.leftBumperWasPressed()) {
+                if (gamepad1.dpadDownWasPressed()) {
                     flywheelOnPower -= 0.05;
                 }
-                if (gamepad1.rightBumperWasPressed()) {
+                if (gamepad1.dpadUpWasPressed()) {
                     flywheelOnPower += 0.05;
                 }
 
             }else if (tuning == 1) {
-                if (gamepad1.leftBumperWasPressed()) {
+                if (gamepad1.dpadDownWasPressed()) {
                     intakeOnPower -= 0.05;
                 }
-                if (gamepad1.rightBumperWasPressed()) {
+                if (gamepad1.dpadUpWasPressed()) {
                     intakeOnPower += 0.05;
+                }
+            }else if (tuning == 2) {
+                if (gamepad1.dpadDownWasPressed()) {
+                    flowerpos -= 5;
+                }
+                if (gamepad1.dpadUpWasPressed()) {
+                    flowerpos += 5;
                 }
             }
             if (intakeEnabled) {
@@ -216,7 +224,7 @@ public class TuningSpeeds extends LinearOpMode {
 
             if (gamepad1.x){stopper.setPower(1);}else{stopper.setPower(0);}
 
-            flowerIntake.setPosition(2);
+            flowerIntake.setPosition(flowerpos);
             intake.setPower(intakePower);
             flywheel.setPower(flywheelPower);
 

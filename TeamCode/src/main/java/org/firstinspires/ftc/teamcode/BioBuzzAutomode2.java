@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name="Move Auto", group="Simple Autos")
+@Autonomous(name="Move Auto 2", group="Simple Autos")
 public class BioBuzzAutomode2 extends LinearOpMode {
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
@@ -73,9 +73,9 @@ public class BioBuzzAutomode2 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(1500, 0.25, 0, 0);
+        XDriveForward(1500, -0.25, 0, 0);
 
-        XDriveForward(0, 0, 0, 90);
+        XDriveForward(100, 0, 0, 90);
 
     }
 
