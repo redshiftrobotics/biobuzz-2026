@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous(name="Move Auto", group="Simple Autos")
@@ -20,6 +21,7 @@ public class BioBuzzAutomode3 extends LinearOpMode {
     private CRServo stopper = null;
     private boolean flywheelEnabled = false;
     private boolean intakeEnabled = false;
+    private Servo flowerIntake = null;
     private boolean firing = false;
 
     @Override
@@ -34,6 +36,7 @@ public class BioBuzzAutomode3 extends LinearOpMode {
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
+        flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!

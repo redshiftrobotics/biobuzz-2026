@@ -5,6 +5,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous(name="Move Auto 2", group="Simple Autos")
@@ -18,6 +19,7 @@ public class BioBuzzAutomode2 extends LinearOpMode {
     private DcMotor intake = null;
     private boolean flywheelEnabled = false;
     private boolean intakeEnabled = false;
+    private Servo flowerIntake = null;
     private boolean firing = false;
 
     @Override
@@ -31,6 +33,7 @@ public class BioBuzzAutomode2 extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
+        flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
