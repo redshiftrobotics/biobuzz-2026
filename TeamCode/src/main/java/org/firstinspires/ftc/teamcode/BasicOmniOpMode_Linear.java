@@ -21,10 +21,12 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
     private DcMotor intake = null;
     private CRServo stopper = null;
     private Servo flowerIntake = null;
+    private Servo blockerPlate = null;
     private boolean flywheelEnabled = false;
     private boolean intakeEnabled = false;
     private boolean firing = false;
     private boolean flowerEnabled = false;
+    private boolean blockerEnabled = false;
 
     @Override
     public void runOpMode() {
@@ -39,13 +41,15 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
         flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
-
+        blockerPlate = hardwareMap.get(Servo.class, Constants.PS_NAME);
 
 
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+
+        blockerPlate.setDirection(Servo.Direction.REVERSE);
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -97,6 +101,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             backRightDrive.setPower(backRightPower);
 
             if (gamepad1.xWasPressed()){switchFlower();}
+            if (gamepad1.yWasPressed()){switchBlocker();}
 
             double flywheelPower = 0;
             double intakePower = 0;
@@ -137,6 +142,15 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         } else {
             flowerIntake.setPosition(Constants.FLOWER_DOWN);
             flowerEnabled = true;
+        }
+    }
+    public void switchBlocker() {
+        if (blockerEnabled) {
+            blockerPlate.setPosition(Constants.BLOCKER_UP);
+            blockerEnabled = false;
+        } else {
+            blockerPlate.setPosition(Constants.BLOCKER_DOWN);
+            blockerEnabled = true;
         }
     }
 }

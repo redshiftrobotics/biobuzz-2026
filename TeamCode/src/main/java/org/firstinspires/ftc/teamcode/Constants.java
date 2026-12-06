@@ -7,7 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
 public class Constants {
-    public static final double FLYWHEEL_POWER = -0.7;
+    public static final double FLYWHEEL_POWER = -0.65;
     public static final double INTAKE_POWER = 1.0;
     public static final int STOPPER_DELAY = 750;
 
@@ -17,8 +17,10 @@ public class Constants {
     public static final double WHEEL_CIRCUMFERENCE = WHEEL_DIA*Math.PI;
     public static final double CM_PER_TICK = WHEEL_CIRCUMFERENCE * TICKS_PER_REV / 10;
     public static final double PID_MAX_SPEED = 0.25;
-    public static final double FLOWER_UP = -30.0;
-    public static final double FLOWER_DOWN = 0.0;
+    public static final double FLOWER_UP = 0.0;
+    public static final double FLOWER_DOWN = 0.2;
+    public static final double BLOCKER_UP = 0.05;
+    public static final double BLOCKER_DOWN = 0.0;
     public static final double X_OFFSET = 17.0;
     public static final double Y_OFFSET = 17.0;
     public static final GoBildaPinpointDriver.EncoderDirection XE_DIR = GoBildaPinpointDriver.EncoderDirection.FORWARD;
@@ -32,4 +34,5 @@ public class Constants {
     public static final String F_NAME = "F1";
     public static final String BS_NAME = "BS5";
     public static final String FS_NAME = "FS0";
+    public static final String PS_NAME = "PS1";
 }

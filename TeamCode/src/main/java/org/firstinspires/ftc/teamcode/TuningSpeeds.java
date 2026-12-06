@@ -75,11 +75,13 @@ public class TuningSpeeds extends LinearOpMode {
     private DcMotor intake = null;
     private CRServo stopper = null;
     private Servo flowerIntake = null;
+    private Servo blockerPlate = null;
     private boolean flywheelEnabled = false;
     private boolean intakeEnabled = false;
     private boolean firing = false;
     private boolean flowerEnabled = false;
     private double flowerpos = 0.0;
+    private double blockerpos = 0.0;
 
     @Override
     public void runOpMode() {
@@ -94,6 +96,7 @@ public class TuningSpeeds extends LinearOpMode {
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
         flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
+        blockerPlate = hardwareMap.get(Servo.class, Constants.PS_NAME);
 
 
         // ########################################################################################
@@ -112,6 +115,7 @@ public class TuningSpeeds extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
         flywheel.setDirection(DcMotor.Direction.REVERSE);
+        blockerPlate.setDirection(Servo.Direction.REVERSE);
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
         telemetry.update();
@@ -121,7 +125,6 @@ public class TuningSpeeds extends LinearOpMode {
         double flywheelOnPower = 0;
         double intakeOnPower = 0;
         int tuning = 0;
-
 
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
@@ -205,10 +208,17 @@ public class TuningSpeeds extends LinearOpMode {
                 }
             }else if (tuning == 2) {
                 if (gamepad1.dpadDownWasPressed()) {
-                    flowerpos -= 5;
+                    flowerpos -= 0.1;
                 }
                 if (gamepad1.dpadUpWasPressed()) {
-                    flowerpos += 5;
+                    flowerpos += 0.1;
+                }
+            }else if (tuning == 3) {
+                if (gamepad1.dpadDownWasPressed()) {
+                    blockerpos -= 0.05;
+                }
+                if (gamepad1.dpadUpWasPressed()) {
+                    blockerpos += 0.05;
                 }
             }
             if (intakeEnabled) {
@@ -225,6 +235,7 @@ public class TuningSpeeds extends LinearOpMode {
             if (gamepad1.x){stopper.setPower(1);}else{stopper.setPower(0);}
 
             flowerIntake.setPosition(flowerpos);
+            blockerPlate.setPosition(blockerpos);
             intake.setPower(intakePower);
             flywheel.setPower(flywheelPower);
 
@@ -237,6 +248,7 @@ public class TuningSpeeds extends LinearOpMode {
             telemetry.addData("Flywheel Speed", flywheelOnPower);
             telemetry.addData("Flower Enabled", flowerEnabled);
             telemetry.addData("Flower Position", flowerIntake.getPosition());
+            telemetry.addData("Blocker Position", blockerPlate.getPosition());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.update();

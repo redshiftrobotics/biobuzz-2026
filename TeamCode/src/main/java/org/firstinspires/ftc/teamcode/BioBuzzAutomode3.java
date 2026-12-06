@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name="Move Auto", group="Simple Autos")
+@Autonomous(name="Move Auto 3", group="Simple Autos")
 public class BioBuzzAutomode3 extends LinearOpMode {
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
@@ -56,7 +56,7 @@ public class BioBuzzAutomode3 extends LinearOpMode {
 
         double flywheelPower = 0;
         double intakePower = 0;
-
+        flowerIntake.setPosition(Constants.FLOWER_UP);
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -80,12 +80,12 @@ public class BioBuzzAutomode3 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(8000, 0.25, 0, 0);
+        XDriveForward(11000, 0.25, 0, 0);
 
-        XDriveForward(1000, 0, 0.25, 0);
+        XDriveForward(3000, 0, 0.25, 0);
 
 
-        fire(100);
+        fire(1000);
 
 
     }

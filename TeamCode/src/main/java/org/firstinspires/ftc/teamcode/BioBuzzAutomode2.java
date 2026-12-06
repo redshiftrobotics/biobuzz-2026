@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -17,7 +18,8 @@ public class BioBuzzAutomode2 extends LinearOpMode {
     private DcMotor backRightDrive = null;
     private DcMotor flywheel = null;
     private DcMotor intake = null;
-    private boolean flywheelEnabled = false;
+    private CRServo stopper = null;
+    private boolean flywheelEnabled = true;
     private boolean intakeEnabled = false;
     private Servo flowerIntake = null;
     private boolean firing = false;
@@ -33,6 +35,7 @@ public class BioBuzzAutomode2 extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
+        stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
         flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
 
         // ########################################################################################
@@ -50,7 +53,7 @@ public class BioBuzzAutomode2 extends LinearOpMode {
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
-
+        flowerIntake.setPosition(Constants.FLOWER_UP);
         double flywheelPower = 0;
         double intakePower = 0;
 
@@ -76,9 +79,16 @@ public class BioBuzzAutomode2 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(5500, -0.85, 0, 0);
+        XDriveForward(12000, -0.25, 0, 0);
 
-        XDriveForward(2000, 0, -0.85, 0);
+        XDriveForward(3250, 0, -0.25, 0);
+        fire(1500);
+        fire(1500);
+        fire(1500);
+        fire(1500);
+
+
+
 
     }
 
@@ -119,5 +129,12 @@ public class BioBuzzAutomode2 extends LinearOpMode {
         backLeftDrive.setPower(0.0);
         backRightDrive.setPower(0.0);
 
+    }
+    public void fire(int time) {
+        firing = true;
+        stopper.setPower(1);
+        sleep(time);
+        stopper.setPower(0);
+        sleep(750);
     }
 }
