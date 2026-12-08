@@ -91,6 +91,8 @@ public class BioBuzzAutomode3 extends LinearOpMode {
 
         XDriveForward(9500, 0.25, 0, 0);
 
+        switchflower(200);
+
 
     }
     public void XDriveForward(int time, double speed_x, double speed_y, double angularvelocity) {
@@ -136,6 +138,12 @@ public class BioBuzzAutomode3 extends LinearOpMode {
         stopper.setPower(1);
         sleep(time);
         stopper.setPower(0);
+    }
+    public void switchflower(int time) {
+        flowerIntake.setPosition(Constants.FLOWER_DOWN);
+        sleep(200);
+        flowerIntake.setPosition(Constants.FLOWER_UP);
+        sleep(time);
     }
 
    }
