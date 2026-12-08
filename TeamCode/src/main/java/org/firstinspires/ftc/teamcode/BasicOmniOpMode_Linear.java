@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -7,6 +8,9 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
 @TeleOp(name="BasicTeleOp1", group="Linear OpMode")
 public class BasicOmniOpMode_Linear extends LinearOpMode {
@@ -27,6 +31,9 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
     private boolean firing = false;
     private boolean flowerEnabled = false;
     private boolean blockerEnabled = false;
+    private GoBildaPinpointDriver posSensor = null;
+    private Pose2D startingPos = null;
+
 
     @Override
     public void runOpMode() {
@@ -42,7 +49,14 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
         flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
         blockerPlate = hardwareMap.get(Servo.class, Constants.PS_NAME);
+        posSensor = hardwareMap.get(GoBildaPinpointDriver.class, Constants.POS_NAME);
 
+        startingPos = Constants.startingPos1;
+        //pinpoint init stuff
+        posSensor.setPosition(startingPos);
+        posSensor.setOffsets(Constants.X_OFFSET, Constants.Y_OFFSET, DistanceUnit.CM);
+        posSensor.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        posSensor.setEncoderDirections(Constants.XE_DIR, Constants.YE_DIR);
 
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -131,6 +145,7 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             telemetry.addData("Flower Position", flowerIntake.getPosition());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
+            telemetry.addData("Position","%, %",posSensor.getPosX(DistanceUnit.CM), posSensor.getPosY(DistanceUnit.CM));
             telemetry.update();
         }
     }
