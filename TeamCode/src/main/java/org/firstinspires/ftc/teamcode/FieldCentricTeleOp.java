@@ -101,9 +101,9 @@ public class FieldCentricTeleOp extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
-        stopper = hardwareMap.get(CRServo.class, "S");
-        flowerIntake = hardwareMap.get(Servo.class, "FS");
-        posSensor = hardwareMap.get(GoBildaPinpointDriver.class, "POS");
+        stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
+        flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
+        posSensor = hardwareMap.get(GoBildaPinpointDriver.class, Constants.POS_NAME);
 
         startingPos = Constants.startingPos1;
         //pinpoint init stuff
