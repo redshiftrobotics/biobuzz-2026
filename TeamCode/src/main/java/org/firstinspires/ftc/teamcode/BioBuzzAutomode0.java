@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name="Move Auto", group="Simple Autos")
+@Autonomous(name="Move Auto 0", group="Simple Autos")
 public class BioBuzzAutomode0 extends LinearOpMode {
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
@@ -29,10 +29,10 @@ public class BioBuzzAutomode0 extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FL_NAME);
-        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BL_NAME);
-        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FR_NAME);
-        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
+        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FLI_NAME);
+        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BLI_NAME);
+        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FRI_NAME);
+        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BRI_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
@@ -80,7 +80,7 @@ public class BioBuzzAutomode0 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(1000, -0.25, 0, 0);
+        XDriveForward(2000, -0.25, 0, 0);
 
 
     }

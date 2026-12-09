@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcontroller.external.samples.SensorGoBildaPinpoint;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
@@ -32,10 +31,10 @@ public class BioBuzzAutomodeIMUPID extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.FL_NAME);
-        backLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.BL_NAME);
-        frontRightDrive = hardwareMap.get(DcMotorEx.class, Constants.FR_NAME);
-        backRightDrive = hardwareMap.get(DcMotorEx.class, Constants.BR_NAME);
+        frontLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.FLI_NAME);
+        backLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.BLI_NAME);
+        frontRightDrive = hardwareMap.get(DcMotorEx.class, Constants.FRI_NAME);
+        backRightDrive = hardwareMap.get(DcMotorEx.class, Constants.BRI_NAME);
         posSensor = hardwareMap.get(GoBildaPinpointDriver.class, "POS");
 
 

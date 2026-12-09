@@ -27,6 +27,8 @@ package org.firstinspires.ftc.teamcode;/* Copyright (c) 2021 FIRST. All rights r
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+import android.util.Log;
+
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -95,16 +97,16 @@ public class FieldCentricTeleOp extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FL_NAME);
-        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BL_NAME);
-        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FR_NAME);
-        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
+        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FLI_NAME);
+        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BLI_NAME);
+        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FRI_NAME);
+        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BRI_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
         flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
         posSensor = hardwareMap.get(GoBildaPinpointDriver.class, Constants.POS_NAME);
-
+        Log.d("pinpoint", hardwareMap.get(GoBildaPinpointDriver.class, Constants.POS_NAME).toString());
         startingPos = Constants.startingPos1;
         //pinpoint init stuff
         posSensor.setPosition(startingPos);
