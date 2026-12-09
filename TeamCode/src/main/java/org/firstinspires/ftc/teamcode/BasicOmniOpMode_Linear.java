@@ -145,7 +145,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             telemetry.addData("Flower Position", flowerIntake.getPosition());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
-            telemetry.addData("Position","%, %",posSensor.getPosX(DistanceUnit.CM), posSensor.getPosY(DistanceUnit.CM));
+            telemetry.addData("PosX",posSensor.getPosX(DistanceUnit.CM));
+            telemetry.addData("PosY", posSensor.getPosY(DistanceUnit.CM));
             telemetry.update();
         }
     }

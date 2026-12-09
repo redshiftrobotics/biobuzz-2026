@@ -219,6 +219,8 @@ public class FieldCentricTeleOp extends LinearOpMode {
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.addData("Heading", posSensor.getHeading(AngleUnit.DEGREES));
+            telemetry.addData("PosX", posSensor.getPosX(DistanceUnit.CM));
+            telemetry.addData("PosY", posSensor.getPosY(DistanceUnit.CM));
             telemetry.update();
         }
     }

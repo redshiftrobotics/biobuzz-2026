@@ -18,7 +18,7 @@ public class Constants {
     public static final double CM_PER_TICK = WHEEL_CIRCUMFERENCE * TICKS_PER_REV / 10;
     public static final double PID_MAX_SPEED = 0.25;
     public static final double FLOWER_UP = 0.0;
-    public static final double FLOWER_DOWN = 0.16;
+    public static final double FLOWER_DOWN = 0.17;
     public static final double BLOCKER_UP = 0.05;
     public static final double BLOCKER_DOWN = 0.0;
     public static final double X_OFFSET = 17.0;
