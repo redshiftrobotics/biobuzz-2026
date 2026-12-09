@@ -18,7 +18,7 @@ public class Constants {
     public static final double CM_PER_TICK = WHEEL_CIRCUMFERENCE * TICKS_PER_REV / 10;
     public static final double PID_MAX_SPEED = 0.25;
     public static final double FLOWER_UP = 0.0;
-    public static final double FLOWER_DOWN = 0.16;
+    public static final double FLOWER_DOWN = 0.17;
     public static final double BLOCKER_UP = 0.05;
     public static final double BLOCKER_DOWN = 0.0;
     public static final double X_OFFSET = 17.0;
@@ -26,10 +26,14 @@ public class Constants {
     public static final GoBildaPinpointDriver.EncoderDirection XE_DIR = GoBildaPinpointDriver.EncoderDirection.FORWARD;
     public static final GoBildaPinpointDriver.EncoderDirection YE_DIR = GoBildaPinpointDriver.EncoderDirection.FORWARD;
     public static final Pose2D startingPos1 = new Pose2D(DistanceUnit.CM, 0, 0, AngleUnit.DEGREES, 0);
-    public static final String FR_NAME = "D0";
-    public static final String FL_NAME = "D1";
-    public static final String BR_NAME = "D2";
-    public static final String BL_NAME = "D3";
+    public static final String FRI_NAME = "D0";
+    public static final String FLI_NAME = "D1";
+    public static final String BRI_NAME = "D2";
+    public static final String BLI_NAME = "D3";
+    public static final String FRS_NAME = "D2";
+    public static final String FLS_NAME = "D0";
+    public static final String BRS_NAME = "D3";
+    public static final String BLS_NAME = "D2";
     public static final String I_NAME = "I0";
     public static final String F_NAME = "F1";
     public static final String BS_NAME = "BS5";

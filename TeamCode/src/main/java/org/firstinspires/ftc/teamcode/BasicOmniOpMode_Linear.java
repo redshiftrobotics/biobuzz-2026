@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -40,10 +39,10 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FL_NAME);
-        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BL_NAME);
-        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FR_NAME);
-        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BR_NAME);
+        frontLeftDrive = hardwareMap.get(DcMotor.class, Constants.FLS_NAME);
+        backLeftDrive = hardwareMap.get(DcMotor.class, Constants.BLS_NAME);
+        frontRightDrive = hardwareMap.get(DcMotor.class, Constants.FRS_NAME);
+        backRightDrive = hardwareMap.get(DcMotor.class, Constants.BRS_NAME);
         flywheel = hardwareMap.get(DcMotor.class, Constants.F_NAME);
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
@@ -145,7 +144,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             telemetry.addData("Flower Position", flowerIntake.getPosition());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
-            telemetry.addData("Position","%, %",posSensor.getPosX(DistanceUnit.CM), posSensor.getPosY(DistanceUnit.CM));
+            telemetry.addData("PosX",posSensor.getPosX(DistanceUnit.CM));
+            telemetry.addData("PosY", posSensor.getPosY(DistanceUnit.CM));
             telemetry.update();
         }
     }

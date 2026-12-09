@@ -6,7 +6,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.hardware.TimestampedData;
 
 @Autonomous(name="Move Auto PID", group="Simple Autos")
 public class BioBuzzAutomodePID extends LinearOpMode {
@@ -33,10 +32,10 @@ public class BioBuzzAutomodePID extends LinearOpMode {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.FL_NAME);
-        backLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.BL_NAME);
-        frontRightDrive = hardwareMap.get(DcMotorEx.class, Constants.FR_NAME);
-        backRightDrive = hardwareMap.get(DcMotorEx.class, Constants.BR_NAME);
+        frontLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.FLI_NAME);
+        backLeftDrive = hardwareMap.get(DcMotorEx.class, Constants.BLI_NAME);
+        frontRightDrive = hardwareMap.get(DcMotorEx.class, Constants.FRI_NAME);
+        backRightDrive = hardwareMap.get(DcMotorEx.class, Constants.BRI_NAME);
         xEncoder = hardwareMap.get(DcMotor.class, "XE");
         yEncoder = hardwareMap.get(DcMotor.class, "YE");
         // ########################################################################################
