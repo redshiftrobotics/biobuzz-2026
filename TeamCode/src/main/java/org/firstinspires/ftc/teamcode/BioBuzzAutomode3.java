@@ -84,14 +84,13 @@ public class BioBuzzAutomode3 extends LinearOpMode {
 
         XDriveForward(3250, 0, -0.25, 0);
         fire(1500);
+        
         fire(1500);
         fire(1500);
         fire(1500);
         XDriveForward(3250, 0, 0.25, 0);
 
         XDriveForward(9500, 0.25, 0, 0);
-
-        switchflower(200);
 
 
     }
