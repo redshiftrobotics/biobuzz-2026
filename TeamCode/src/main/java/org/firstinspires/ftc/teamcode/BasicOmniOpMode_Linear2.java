@@ -133,9 +133,11 @@ public class BasicOmniOpMode_Linear2 extends LinearOpMode {
             } else {
                 flywheelPower = 0.0;
             }
-            if (gamepad1.right_trigger_pressed) {
+            if (gamepad1.rightTriggerWasPressed()) {
                 blockerPlate.setPosition(Constants.BLOCKER_UP);
                 sleep(200);
+            }
+            if (gamepad1.right_trigger_pressed) {
                 stopper.setPower(1);
             } else {
                 stopper.setPower(0);
