@@ -23,6 +23,8 @@ public class BioBuzzAutomode1 extends LinearOpMode {
     private boolean intakeEnabled = false;
     private Servo flowerIntake = null;
     private boolean firing = false;
+    private Servo blockerPlate = null;
+
 
     @Override
     public void runOpMode() {
@@ -37,6 +39,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         intake = hardwareMap.get(DcMotor.class, Constants.I_NAME);
         stopper = hardwareMap.get(CRServo.class, Constants.BS_NAME);
         flowerIntake = hardwareMap.get(Servo.class, Constants.FS_NAME);
+        blockerPlate = hardwareMap.get(Servo.class, Constants.PS_NAME);
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
@@ -54,6 +57,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
 
+        blockerPlate.setDirection(Servo.Direction.REVERSE);
         double flywheelPower = 0;
         double intakePower = 0;
 
@@ -65,6 +69,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         waitForStart();
         runtime.reset();
 
+        blockerPlate.setPosition(Constants.BLOCKER_UP);
 
 
         if (intakeEnabled) {
@@ -80,7 +85,7 @@ public class BioBuzzAutomode1 extends LinearOpMode {
         intake.setPower(intakePower);
         flywheel.setPower(flywheelPower);
 
-        XDriveForward(2500, -0.25, 0, 0);
+        XDriveForward(3500, -0.25, 0, 0);
 
 
     }
